@@ -3,9 +3,9 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nayan Moni Hazarika: IoT systems architecture for industrial scale",
+  title: "Nayan Moni Hazarika — IoT & Connected Vehicle Backend Engineer",
   description:
-    "Principal IoT systems architect engineering high-concurrency telemetry for 100,000+ vehicles, ISA-95 mining digital twins, and deterministic MISRA-C audits.",
+    "IoT and connected vehicle backend engineer (5–6 years onsite) scaling AWS telematics for 100K+ active vehicles at 99.9% SLA, Sparkplug B mTLS/X.509 PKI gateways, and 5,000+ msg/s MQTT/Kafka CQRS pipelines.",
 };
 
 const BRAND_AND_PAGE_CSS = `
@@ -106,7 +106,7 @@ html[data-type] main > section.section[class*="bg-"] {
 }
 .hero__proof {
   font-size: var(--t-small);
-  color: var(--muted);
+  color: color-mix(in oklab, var(--ink) 86%, var(--bg));
 }
 
 /* Dark window & note card inside hero collage */
@@ -244,12 +244,12 @@ html[data-type] main > section.section[class*="bg-"] {
   --u-border: var(--line-strong);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  margin-top: var(--s-6);
+  margin-top: var(--s-5);
   background: var(--u-bg);
   border: 1px solid var(--u-border);
   border-radius: var(--u-r);
   box-shadow: var(--u-shadow);
-  min-height: 460px;
+  min-height: 430px;
 }
 #architecture .app.ui > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 #architecture .app.ui > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
@@ -283,9 +283,123 @@ html[data-type] main > section.section[class*="bg-"] {
   #architecture .ui-diff__ln { padding-block: 2px; }
 }
 
-/* Section 3: Projects 3-up cards */
+/* Section 3: Interactive 5-Project Showcase (tabs-tour) */
+#showcase .showcase-grid { align-items: start; }
+#showcase .showcase-left { display: flex; flex-direction: column; }
+#showcase .tabs { margin-top: var(--s-6); }
+#showcase .showcase-panel { margin-top: var(--s-6); display: grid; gap: var(--s-4); }
+#showcase .showcase-panel[hidden] { display: none; }
+#showcase .showcase-summary { font-size: var(--t-lead); line-height: 1.5; color: var(--ink); max-width: 44ch; }
+#showcase .showcase-specs {
+  list-style: none; margin: 0; padding: var(--s-2) 0;
+  display: grid; gap: var(--s-2);
+  font-family: var(--font-mono); font-size: var(--t-small); color: var(--muted);
+}
+#showcase .showcase-action { margin-top: var(--s-2); }
+#showcase .showcase-action .link { min-height: 44px; display: inline-flex; align-items: center; }
+html[data-type] #showcase .showcase-frame {
+  --ratio: 56.25%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+#showcase .showcase-slot { position: absolute; inset: 0; width: 100%; height: 100%; }
+#showcase .showcase-slot[hidden] { display: none; }
+#showcase .showcase-slot > .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+#showcase .showcase-poster { z-index: 1; }
+#showcase .showcase-video { z-index: 2; }
+#showcase .showcase-mode {
+  position: absolute; left: 12px; bottom: 12px; z-index: 4;
+  display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 999px; border: 1px solid var(--line-strong);
+  background: rgba(14, 15, 17, 0.86); backdrop-filter: blur(8px);
+}
+#showcase .showcase-mode__btn {
+  border: 0; border-radius: 999px; padding: 5px 12px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); background: transparent; cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+#showcase .showcase-mode__btn[aria-pressed="true"] {
+  background: var(--p-ink); color: var(--p-bg);
+}
+#showcase .showcase-pause {
+  position: absolute; right: 12px; bottom: 12px; z-index: 4;
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong);
+  background: color-mix(in oklab, var(--bg) 82%, transparent); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+
+/* Section: ThreeUI Working Volumes bookshelf showcase (#shelf) */
+#shelf .wrap { display: flex; flex-direction: column; height: 100%; }
+#shelf .shelf-head { margin-bottom: var(--s-4); }
+.shader-frame--shelf {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 490px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #171a24;
+}
+.shader-frame--shelf > .landing-page-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 490px;
+}
+@media (max-width: 1023px) {
+  #shelf { --padt: 88px; --padb: 48px; }
+  .shader-frame--shelf,
+  .shader-frame--shelf > .landing-page-frame { min-height: 480px; }
+}
+@media (max-width: 639px) {
+  #shelf { --padt: 64px; --padb: 28px; height: 100lvh; min-height: 100lvh; }
+  #shelf .shelf-head { margin-bottom: var(--s-3); }
+  #shelf .shelf-head .t-lead { font-size: var(--t-small); line-height: 1.4; }
+  .shader-frame--shelf,
+  .shader-frame--shelf > .landing-page-frame { flex: 1 1 0; min-height: 360px; height: 100%; }
+}
+
+/* Uniform UI proof image fit inside #projects open cards */
+#projects .proj-proof__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+@media (max-width: 1023px) {
+  #showcase { --padt: 88px; --padb: 48px; }
+  #showcase .showcase-grid { row-gap: var(--s-6); }
+}
+@media (max-width: 639px) {
+  #showcase { --padt: 64px; --padb: 32px; height: auto; min-height: 100lvh; }
+  #showcase .showcase-grid { row-gap: var(--s-4); }
+  #showcase .tabs { margin-top: var(--s-4); gap: 6px; }
+  #showcase .tab { font-size: 13px; padding: 6px 11px; }
+  #showcase .showcase-panel { margin-top: var(--s-3); gap: var(--s-2); }
+  #showcase .showcase-summary { font-size: var(--t-body); line-height: 1.5; }
+  #showcase .showcase-specs { display: none; }
+  html[data-type] #showcase .showcase-frame { --ratio: 56.25%; aspect-ratio: 16 / 9; }
+  #showcase .showcase-mode { gap: 4px; }
+  #showcase .showcase-mode__btn { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; }
+  #showcase .showcase-video, #showcase .showcase-pause { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #showcase .showcase-video, #showcase .showcase-pause { display: none; }
+}
+
+/* Section 4: Projects 3-up cards */
 #projects .open-cards > .card { grid-column: 1 / -1; }
-#projects .open-cards .panel { --p-h: 276px; }
+#projects .open-cards .panel { --p-h: 212px; height: var(--p-h); flex: none; }
+#projects .open-cards .card > .panel--flush { margin-top: 20px; }
 #projects .open-cards .stage > .at-rise { --ax: 20px; --ay: 24px; --fit-max: 340px; }
 #projects .card__link { min-height: 44px; margin-top: 8px; }
 #projects .ui-pipe__step.is-run .ui-pipe__ico::after { animation-duration: 3.2s; }
@@ -429,7 +543,7 @@ html[data-type] main > section.section[class*="bg-"] {
   footer.closing .footer__lede { display: none; }
   footer.closing .closing__links { gap: 8px; margin-top: 0; }
   footer.closing .closing__links .grid { row-gap: var(--s-2); }
-  footer.closing .footer__col { grid-column: auto / span 6; }
+  footer.closing .footer__col { grid-column: auto / span 6; min-width: 0; overflow-wrap: anywhere; }
   footer.closing .footer__col h3 { margin-bottom: 2px; font-size: 13px; }
   footer.closing .footer__col ul { gap: 0; font-size: 13px; }
   footer.closing .footer__legal { margin-top: 0; padding-top: var(--s-2); gap: var(--s-2); }
@@ -478,11 +592,11 @@ export default function RootLayout({
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
-          content="Nayan Moni Hazarika: IoT systems architecture for industrial scale"
+          content="Nayan Moni Hazarika — IoT & Connected Vehicle Backend Engineer"
         />
         <meta
           property="og:description"
-          content="Principal IoT systems architect engineering high-concurrency telemetry for 100,000+ vehicles, ISA-95 mining digital twins, and deterministic MISRA-C audits."
+          content="IoT and connected vehicle backend engineer (5–6 years onsite) scaling AWS telematics for 100K+ vehicles at 99.9% SLA, Sparkplug B mTLS/X.509 PKI, and 5,000+ msg/s MQTT/Kafka pipelines."
         />
         <meta property="og:image" content="share.jpg" />
         <meta name="twitter:card" content="summary_large_image" />

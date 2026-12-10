@@ -1,6 +1,8 @@
+import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { ShelfShowcaseSection } from "@/components/ShelfShowcaseSection";
+
 const GITHUB_URL = "https://github.com/nayan100";
-const LINKEDIN_URL =
-  "https://www.linkedin.com/in/nayan-moni-hazarika-981022186/";
+const LINKEDIN_URL = "https://www.linkedin.com/in/nayan-iot-devloper";
 const EMAIL_URL = "mailto:nayanmoni318@gmail.com";
 
 const HERO_PALETTE =
@@ -9,32 +11,18 @@ const HERO_PALETTE =
 const CARD_LIT_PALETTE =
   '{"bg":"#cfd4dc","surface":"#eff1f5","ink":"#111317","accent":"#4b5563"}';
 
-const MINING_DIAGRAM_JSON = JSON.stringify({
-  layout: "fanin",
-  ground: "none",
-  alt: "ESP32 Mesh, MQTT, Linux, and C telemetry nodes flow into the ISA-95 Edge Gateway and Digital Twin.",
-  sources: [
-    { label: "ESP32 Mesh", icon: "espressif", sub: "Shaft sensors" },
-    { label: "MQTT", icon: "mqtt", sub: "QoS 1 broker" },
-    { label: "Yocto Linux", icon: "linux-tux", sub: "Secure Boot" },
-    { label: "FreeRTOS", icon: "c", sub: "MISRA-C node" },
-  ],
-  target: { label: "Edge Gateway", icon: "ui:cpu" },
-  then: { label: "Digital Twin", icon: "ui:layers", meta: "ISA-95 sync" },
-});
-
 const STACK_HUB_DIAGRAM_JSON = JSON.stringify({
   layout: "hub",
   ground: "rings",
-  alt: "Telemetry and firmware automation connect Go, Kubernetes, Kafka, TimescaleDB, AWS, and Docker.",
-  center: { label: "Telemetry Core", icon: "ui:activity" },
+  alt: "Edge MQTT and raw socket pipelines connect Go, Kubernetes, Kafka, TimescaleDB, PostgreSQL/PostGIS, and AWS.",
+  center: { label: "Ingestion Core", icon: "ui:activity" },
   spokes: [
-    { label: "Go", icon: "go" },
-    { label: "Kubernetes", icon: "kubernetes" },
-    { label: "Kafka", icon: "kafka" },
+    { label: "MQTT / spBv1.0", icon: "mqtt" },
+    { label: "Go gRPC", icon: "go" },
+    { label: "AWS MSK", icon: "kafka" },
     { label: "TimescaleDB", icon: "timescale" },
-    { label: "AWS", icon: "aws" },
-    { label: "Docker", icon: "docker" },
+    { label: "PostGIS -50%", icon: "postgres" },
+    { label: "ECS / EKS / K3s", icon: "kubernetes" },
   ],
 });
 
@@ -48,9 +36,32 @@ function MarcusArrow() {
   );
 }
 
+const PERSON_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nayan Moni Hazarika",
+  jobTitle: "IoT & Connected Vehicle Backend Engineer",
+  email: "mailto:nayanmoni318@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bangalore",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Jain University",
+  },
+  sameAs: [GITHUB_URL, LINKEDIN_URL],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }}
+      />
+
       {/*
         type: software
         deal: hero collage (fluted-glass), nav nav-mega, close close-word, footer footer-dark, rhythm surface-pairs, buttons arrow, mark initial, grounds bg-band / bg-mist
@@ -68,7 +79,7 @@ export default function Home() {
           <nav className="nav__links" aria-label="Main">
             <div className="nav__item">
               <a className="nav__link" href="#architecture">
-                Architecture{" "}
+                Systems{" "}
                 <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
                   <path
                     d="M3 4.5l3 3 3-3"
@@ -83,51 +94,59 @@ export default function Home() {
               <div className="nav__menu">
                 <div className="wrap grid">
                   <div className="menu-col span-3">
-                    <p className="t-label">Cloud Telemetry</p>
-                    <a href="#architecture">
-                      AIS-140 Streams
-                      <span>100k+ concurrent vehicles</span>
+                    <p className="t-label">Cloud Telematics</p>
+                    <a href="#projects">
+                      TrackX 100K+ Core
+                      <span>99.9% SLA · AIS-140 on AWS</span>
                     </a>
                     <a href="#impact">
-                      MQTT Ingestion
-                      <span>70k+ streams at 99.9% uptime</span>
+                      CQRS &amp; AWS MSK
+                      <span>5,000+ msg/s · 1M+ blueprint</span>
                     </a>
                   </div>
                   <div className="menu-col span-3">
-                    <p className="t-label">Edge &amp; Firmware</p>
-                    <a href="#projects">
-                      Mining 4.0 Mesh
-                      <span>ISA-95 twins with Secure Boot</span>
+                    <p className="t-label">Edge &amp; Security</p>
+                    <a href="#shelf">
+                      Sparkplug B Twins
+                      <span>CA X.509 mTLS + HSM + K3s</span>
                     </a>
-                    <a href="#proj-misra">
-                      MISRA-C Audits
-                      <span>60-second deterministic checks</span>
+                    <a href="#arch-diff">
+                      IEC 62443 Zero-Trust
+                      <span>QoS 1/0 isolation &amp; A/B OTA</span>
                     </a>
                   </div>
                   <a className="menu-card span-3 start-10" href="#arch-diff">
                     <div className="panel">
                       <div className="stage stage--fade-br">
-                        <div className="at-corner fit" style={{ ["--fit-max" as string]: "280px" }}>
-                          <div className="ui ui-panel ui-term" data-ui="terminal-run">
+                        <div
+                          className="at-corner fit"
+                          style={{ ["--fit-max" as string]: "280px" }}
+                        >
+                          <div
+                            className="ui ui-panel ui-term"
+                            data-ui="terminal-run"
+                          >
                             <div className="ui-term__head">
                               <span className="ui-dots" aria-hidden="true">
                                 <i />
                                 <i />
                                 <i />
                               </span>
-                              <span className="ui-term__title">misra-audit</span>
-                              <span className="ui-meta">cli</span>
+                              <span className="ui-term__title">edge-pki</span>
+                              <span className="ui-meta">k3s</span>
                             </div>
                             <div className="ui-term__screen" data-term-screen>
                               <div className="ui-term__track" data-term-track>
                                 <div className="ui-term__ln ui-term__cmd">
-                                  <span className="ui-term__cwd">~/fw</span>
+                                  <span className="ui-term__cwd">~/edge</span>
                                   <span className="ui-term__sig">$</span>
-                                  <span className="ui-term__typed">audit --strict</span>
+                                  <span className="ui-term__typed">
+                                    spbv1 --mtls-verify
+                                  </span>
                                 </div>
                                 <div className="ui-term__ln ui-term__done">
-                                  <b>128 rules verified</b>
-                                  <span className="ui-term__dim">in 60s</span>
+                                  <b>X.509 HSM handshake ok</b>
+                                  <span className="ui-term__dim">2.8 ms</span>
                                 </div>
                               </div>
                             </div>
@@ -135,20 +154,27 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    <h4 className="t-card">Telemetry &amp; Audit Console</h4>
-                    <p className="t-small muted">Live vehicle streams beside firmware diffs</p>
+                    <h4 className="t-card">Ingest &amp; mTLS Console</h4>
+                    <p className="t-small muted">
+                      Raw sockets beside Sparkplug B security enforcement
+                    </p>
                   </a>
                 </div>
               </div>
             </div>
             <div className="nav__item">
-              <a className="nav__link" href="#projects">
-                Projects
+              <a className="nav__link" href="#shelf">
+                Shelf
               </a>
             </div>
             <div className="nav__item">
-              <a className="nav__link" href="#impact">
-                Automation
+              <a className="nav__link" href="#showcase">
+                Showcase
+              </a>
+            </div>
+            <div className="nav__item">
+              <a className="nav__link" href="#projects">
+                Projects
               </a>
             </div>
             <div className="nav__item">
@@ -158,7 +184,12 @@ export default function Home() {
             </div>
           </nav>
           <div className="nav__actions">
-            <a className="nav__link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              className="nav__link"
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               GitHub
             </a>
             <a className="btn btn--primary" href={EMAIL_URL}>
@@ -195,16 +226,15 @@ export default function Home() {
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
                 <h1 id="hero-h">
-                  IoT systems architecture for industrial scale
+                  IoT &amp; telematics built for 100K+ vehicles
                 </h1>
                 <p className="hero__lead">
-                  Nayan Moni Hazarika builds edge-to-cloud telemetry for 100,000+
-                  concurrent vehicles, 70,000+ MQTT streams, and safety-critical
-                  firmware audits at 99.9% uptime.
+                  Backend engineer scaling AWS ingestion clusters at 99.9% SLA,
+                  Sparkplug B mTLS/PKI gateways, and 5,000+ msg/s MQTT streams.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href="#projects">
-                    Explore Projects
+                  <a className="btn btn--primary" href="#shelf">
+                    Explore Systems
                     <MarcusArrow />
                   </a>
                   <a className="btn btn--secondary" href={EMAIL_URL}>
@@ -212,8 +242,8 @@ export default function Home() {
                   </a>
                 </div>
                 <p className="hero__proof">
-                  AIS-140 telematics, ISA-95 mining twins, and MISRA-C:2012
-                  verification.
+                  Bangalore, India · TrackX (2020–2025) &amp; Vyomchara (Mar
+                  2025–May 2026) · -50% PostGIS latency
                 </p>
               </div>
 
@@ -222,7 +252,7 @@ export default function Home() {
                 data-fx="fluted-glass"
                 data-fx-palette={HERO_PALETTE}
                 role="img"
-                aria-label="Live telemetry fleet console showing 100,000+ AIS-140 vehicle streams and automated MISRA-C firmware audit results"
+                aria-label="Production IoT telemetry cluster view showing 100K+ connected vehicles, 5,000+ msg/s EMQX and AWS MSK ingestion, and mTLS X.509 PKI gateways"
               >
                 <div className="ly-piece ly-piece--main d-win" aria-hidden="true">
                   <div className="d-win__bar">
@@ -231,7 +261,7 @@ export default function Home() {
                       <i />
                       <i />
                     </span>
-                    <span>telemetry · ap-south-1</span>
+                    <span>ap-south-1 · aws-ecs-eks · k3s-edge</span>
                   </div>
                   <div className="d-win__body">
                     <div className="d-side">
@@ -245,81 +275,81 @@ export default function Home() {
                       </span>
                       <span>
                         <i />
-                        Gateways
+                        mTLS PKI
                       </span>
                       <span>
                         <i />
-                        Audits
+                        PostGIS
                       </span>
                       <span>
                         <i />
-                        Alerts
+                        A/B OTA
                       </span>
-                      <span className="d-side__label">Standards</span>
+                      <span className="d-side__label">Protocols</span>
                       <span>
                         <i />
                         AIS-140
                       </span>
                       <span>
                         <i />
-                        ISA-95
+                        spBv1.0
                       </span>
                     </div>
                     <div className="d-main">
                       <div className="d-main__head">
-                        <h4>Telemetry Nodes</h4>
+                        <h4>Production Pipelines</h4>
                         <span className="d-btn">Inspect</span>
                       </div>
                       <div className="d-tabs">
-                        <span className="is-on">All 104k</span>
-                        <span>MQTT 71k</span>
-                        <span>Audited 100%</span>
+                        <span className="is-on">100K+ Active</span>
+                        <span>5K+ msg/s</span>
+                        <span>X.509 HSM</span>
                       </div>
                       <div className="d-rows">
                         <div className="d-row">
-                          <span className="d-thumb">V1</span>
+                          <span className="d-thumb">TX</span>
                           <div>
-                            <b>AIS-140 Fleet Gateway</b>
-                            <small>Kafka · Go ingest</small>
+                            <b>TrackX TCP Core</b>
+                            <small>Node · Go · AIS-140</small>
                           </div>
-                          <span className="num">102,480</span>
-                          <span className="d-chip">99.9% live</span>
+                          <span className="num">104,820</span>
+                          <span className="d-chip">99.9% SLA</span>
                         </div>
                         <div className="d-row">
-                          <span className="d-thumb">M4</span>
+                          <span className="d-thumb">FP</span>
                           <div>
-                            <b>Mining 4.0 Shaft Mesh</b>
-                            <small>ESP32 · Yocto OTA</small>
+                            <b>FleetPulse MSK</b>
+                            <small>Go gRPC · TimescaleDB</small>
                           </div>
-                          <span className="num">70,412</span>
-                          <span className="d-chip">ISA-95 sync</span>
+                          <span className="num">5,420/s</span>
+                          <span className="d-chip">1M+ cap</span>
                         </div>
                         <div className="d-row">
-                          <span className="d-thumb">C1</span>
+                          <span className="d-thumb">SP</span>
                           <div>
-                            <b>BMS CAN-Bus Firmware</b>
-                            <small>MISRA-C:2012 · IEC 62304</small>
+                            <b>Vyomchara Edge</b>
+                            <small>X.509 mTLS · HSM · K3s</small>
                           </div>
-                          <span className="num">60 s</span>
-                          <span className="d-chip">Verified</span>
+                          <span className="num">QoS 1/0</span>
+                          <span className="d-chip">IEC 62443</span>
                         </div>
                         <div className="d-row">
-                          <span className="d-thumb">TS</span>
+                          <span className="d-thumb">PG</span>
                           <div>
-                            <b>TimescaleDB Storage</b>
-                            <small>Sub-second telemetry write</small>
+                            <b>PostGIS Partitions</b>
+                            <small>Composite GIN indexes</small>
                           </div>
-                          <span className="num">14 ms</span>
-                          <span className="d-chip">Healthy</span>
+                          <span className="num">-50.4%</span>
+                          <span className="d-chip">11.4 ms</span>
                         </div>
                         <div className="d-row">
-                          <span className="d-thumb">HS</span>
+                          <span className="d-thumb">NV</span>
                           <div>
-                            <b>HSM Key Storage</b>
-                            <small>Secure Boot key ring</small>
+                            <b>360° DVR + NavIC</b>
+                            <small>9-DOF IMU · WebRTC 5G</small>
                           </div>
-                          <span className="num">256-bit</span>
-                          <span className="d-chip d-chip--warn">OTA signed</span>
+                          <span className="num">spBv1.0</span>
+                          <span className="d-chip d-chip--warn">mTLS Auth</span>
                         </div>
                       </div>
                     </div>
@@ -331,25 +361,25 @@ export default function Home() {
                   aria-hidden="true"
                 >
                   <div className="d-card__row">
-                    <h5>Production Telemetry</h5>
-                    <span className="d-chip">Verified</span>
+                    <h5>Verified Throughput</h5>
+                    <span className="d-chip">AWS + Edge</span>
                   </div>
                   <div className="d-note__line">
                     <i>✓</i>
                     <span>
-                      <b>100k+ vehicles</b> streamed via Kafka
+                      <b>100K+ vehicles</b> live on AWS at 99.9% SLA
                     </span>
                   </div>
                   <div className="d-note__line">
                     <i>✓</i>
                     <span>
-                      <b>70k+ MQTT</b> nodes at 99.9% uptime
+                      <b>5,000+ msg/s</b> EMQX + MSK CQRS core
                     </span>
                   </div>
                   <div className="d-note__line">
                     <i>✓</i>
                     <span>
-                      <b>60s audits</b> with 60% less latency
+                      <b>-50% latency</b> via partitioned PostGIS GIN
                     </span>
                   </div>
                 </div>
@@ -358,7 +388,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Screen 2: Live App Frame (Telemetry Stream + MISRA-C Diff Review) */}
+        {/* Screen 2: Interactive ThreeUI Working Volumes 3D Bookshelf */}
+        <ShelfShowcaseSection />
+
+        {/* Screen 3: Live App Frame (Telemetry Stream + Sparkplug B Zero-Trust Diff) */}
         <section
           className="section bg-dots"
           id="architecture"
@@ -367,19 +400,16 @@ export default function Home() {
           <div className="wrap">
             <div className="grid grid--top">
               <h2 id="arch-h" className="span-5">
-                Telemetry and audit console.{" "}
-                <span className="muted">
-                  Fleet streams beside firmware diffs.
-                </span>
+                Sparkplug B and TrackX packet console
               </h2>
               <div className="span-6 start-7">
                 <p className="t-lead">
-                  Every vehicle packet and MISRA-C verification check runs inside
-                  one deterministic pipeline from edge firmware to TimescaleDB.
+                  Every vehicle and sensor packet passes CA-signed X.509 mTLS,
+                  QoS 1/0 priority routing, and partitioned PostGIS indexes.
                 </p>
-                <p style={{ marginTop: "var(--s-4)" }}>
+                <p style={{ marginTop: "var(--s-3)" }}>
                   <a className="link" href="#projects">
-                    Inspect reference architectures
+                    Inspect system proof captures
                   </a>
                 </p>
               </div>
@@ -388,7 +418,7 @@ export default function Home() {
             <div
               className="ui app fill"
               role="img"
-              aria-label="AIS-140 telemetry queue beside an automated MISRA-C:2012 firmware code review diff"
+              aria-label="Production edge and AWS ingestion cluster alongside Sparkplug B X.509 mTLS policy diff"
               data-ui-pause-host
             >
               <div className="app__pane app__pane--list">
@@ -396,8 +426,8 @@ export default function Home() {
                   className="ui ui-panel ui-win"
                   data-ui="window"
                   data-open="Live"
-                  data-work="Auditing"
-                  data-done="Verified"
+                  data-work="Verifying"
+                  data-done="Enforced"
                 >
                   <div className="ui-win__bar">
                     <span className="ui-dots" aria-hidden="true">
@@ -406,7 +436,7 @@ export default function Home() {
                       <i />
                     </span>
                     <span className="ui-win__crumb">
-                      Telemetry <i>/</i> <b>Production</b>
+                      Ingestion <i>/</i> <b>Production</b>
                     </span>
                     <span className="ui-spacer" />
                     <span className="ui-win__search" aria-hidden="true">
@@ -414,28 +444,28 @@ export default function Home() {
                         <circle cx="7" cy="7" r="4.5" />
                         <path d="m10.5 10.5 3 3" />
                       </svg>
-                      <span className="ui-win__ph">Search</span>
+                      <span className="ui-win__ph">Filter</span>
                       <span className="ui-kbd">/</span>
                     </span>
                   </div>
                   <div className="ui-win__body">
                     <nav className="ui-win__side" aria-hidden="true">
                       <span className="ui-win__nav is-on">
-                        Streams<em>104k</em>
+                        Trackers<em>104k</em>
                       </span>
                       <span className="ui-win__nav">
-                        MQTT<em>71k</em>
+                        MSK/s<em>5.4k</em>
                       </span>
                       <span className="ui-win__nav">
-                        Audits<em>12</em>
+                        Certs<em>HSM</em>
                       </span>
-                      <span className="ui-win__nav">Verified</span>
+                      <span className="ui-win__nav">Enforced</span>
                       <span className="ui-win__label">Protocols</span>
                       <span className="ui-win__nav">
                         <span className="ui-win__hash">#</span>AIS-140
                       </span>
                       <span className="ui-win__nav">
-                        <span className="ui-win__hash">#</span>ISA-95
+                        <span className="ui-win__hash">#</span>spBv1.0
                       </span>
                     </nav>
                     <div className="ui-win__main">
@@ -448,24 +478,24 @@ export default function Home() {
                       <ul className="ui-win__rows">
                         <li className="ui-win__row" data-row>
                           <span className="ui-avatar" data-tone="1">
-                            EC
+                            TX
                           </span>
-                          <span className="ui-win__who">ECU-CAN0</span>
+                          <span className="ui-win__who">TrackX-TCP-01</span>
                           <span className="ui-win__sub">
-                            AIS-140 GPS packet burst
+                            AIS-140 hex, Fuel &amp; TPMS frame
                           </span>
                           <span className="ui-win__st" data-st>
                             Live
                           </span>
-                          <span className="ui-win__age">12 ms</span>
+                          <span className="ui-win__age">11 ms</span>
                         </li>
                         <li className="ui-win__row" data-row>
                           <span className="ui-avatar" data-tone="3">
-                            MN
+                            SP
                           </span>
-                          <span className="ui-win__who">ESP32-Mesh-04</span>
+                          <span className="ui-win__who">K3s-Twin-Alpha</span>
                           <span className="ui-win__sub">
-                            Shaft 4 methane telemetry
+                            spBv1.0 QoS 1 alert -&gt; Kafka
                           </span>
                           <span className="ui-win__st" data-st>
                             Live
@@ -474,66 +504,66 @@ export default function Home() {
                         </li>
                         <li className="ui-win__row" data-row>
                           <span className="ui-avatar" data-tone="4">
-                            BM
+                            CA
                           </span>
-                          <span className="ui-win__who">BMS-UART-12</span>
+                          <span className="ui-win__who">IEC62443-Proxy</span>
                           <span className="ui-win__sub">
-                            MISRA-C Rule 17.7 check
+                            X.509 mTLS + HSM CRL validation
                           </span>
                           <span className="ui-win__st is-you" data-st>
-                            Auditing
+                            Verifying
                           </span>
-                          <span className="ui-win__age">60 s</span>
+                          <span className="ui-win__age">2.8 ms</span>
                         </li>
                         <li className="ui-win__row" data-row>
                           <span className="ui-avatar" data-tone="2">
-                            KF
+                            GO
                           </span>
-                          <span className="ui-win__who">Kafka-Ingest-08</span>
+                          <span className="ui-win__who">Go-Core-gRPC</span>
                           <span className="ui-win__sub">
-                            Partition rebalance pass
+                            5,000+ msg/s Timescale write
                           </span>
                           <span className="ui-win__st is-done" data-st>
-                            Verified
+                            Enforced
                           </span>
-                          <span className="ui-win__age">4 ms</span>
+                          <span className="ui-win__age">1.4 ms</span>
                         </li>
                         <li className="ui-win__row" data-row>
                           <span className="ui-avatar" data-tone="5">
                             OT
                           </span>
-                          <span className="ui-win__who">Yocto-OTA-02</span>
+                          <span className="ui-win__who">A/B-OTA-Agent</span>
                           <span className="ui-win__sub">
-                            Signed delta bundle v4.2
+                            Signed /dev/ttyUSB0 edge bundle
                           </span>
                           <span className="ui-win__st is-done" data-st>
-                            Verified
+                            Enforced
                           </span>
-                          <span className="ui-win__age">1.4 s</span>
+                          <span className="ui-win__age">Slot A</span>
                         </li>
                         <li className="ui-win__row" data-row>
                           <span className="ui-avatar" data-tone="1">
-                            TS
+                            PG
                           </span>
-                          <span className="ui-win__who">Timescale-Shard</span>
+                          <span className="ui-win__who">PostGIS-Shard</span>
                           <span className="ui-win__sub">
-                            Hypertable compression job
+                            GIN + composite partition query
                           </span>
                           <span className="ui-win__st is-done" data-st>
-                            Verified
+                            Enforced
                           </span>
-                          <span className="ui-win__age">14 ms</span>
+                          <span className="ui-win__age">-50%</span>
                         </li>
                         <li className="ui-win__row" data-row>
                           <span className="ui-avatar" data-tone="3">
-                            HS
+                            NV
                           </span>
-                          <span className="ui-win__who">HSM-Enclave</span>
+                          <span className="ui-win__who">DVR-WebRTC-5G</span>
                           <span className="ui-win__sub">
-                            ECDSA device attestation
+                            9-DOF IMU + NavIC GNSS Protobuf
                           </span>
                           <span className="ui-win__st is-done" data-st>
-                            Verified
+                            Enforced
                           </span>
                           <span className="ui-win__age">9 ms</span>
                         </li>
@@ -555,7 +585,7 @@ export default function Home() {
                     </svg>
                     <span className="ui-diff__tool" aria-hidden="true">
                       <img
-                        src="assets/icons/c.svg"
+                        src="assets/icons/go.svg"
                         alt=""
                         width="14"
                         height="14"
@@ -564,20 +594,20 @@ export default function Home() {
                       />
                     </span>
                     <span className="ui-diff__repo">
-                      nayan100/safety-critical
+                      nayan100/vyomchara-edge
                     </span>
                     <i className="ui-diff__slash" aria-hidden="true">
                       /
                     </i>
                     <span className="ui-diff__path">
-                      <span className="ui-diff__dir">firmware/can/</span>
-                      <b>rx_isr.c</b>
+                      <span className="ui-diff__dir">proxy/</span>
+                      <b>spbv1_mtls.go</b>
                     </span>
                     <span className="ui-spacer" />
                     <span className="ui-diff__stat">
                       <b className="is-add">
-                        <span className="ui-diff__was">+4</span>
-                        <span className="ui-diff__now">+5</span>
+                        <span className="ui-diff__was">+3</span>
+                        <span className="ui-diff__now">+4</span>
                       </b>
                       <b className="is-del">
                         <span className="ui-diff__was">&minus;2</span>
@@ -593,64 +623,64 @@ export default function Home() {
                     </span>
                   </div>
                   <div className="ui-diff__hunk">
-                    <span>@@ -38,14 +38,16 @@</span>{" "}
+                    <span>@@ -41,14 +41,16 @@</span>{" "}
                     <em className="ui-diff__sig">
-                      int32_t can_rx_drain(can_ring_t *ring)
+                      func routeSparkplugFrame(pkt *spBv1.Frame) error
                     </em>
                   </div>
                   <div className="ui-diff__lines">
                     <div className="ui-diff__ln">
-                      <i>38</i>
-                      <i>38</i>
+                      <i>41</i>
+                      <i>41</i>
                       <span className="ui-diff__code" data-i="1">
                         <span className="ui-diff__ind"> </span>
-                        <span className="k">const</span> uint32_t max_frames =
-                        CAN_RING_CAP;
+                        <span className="k">if</span> err :=
+                        hsm.VerifyX509Chain(pkt.Cert); err != nil &#123;{" "}
+                        <span className="k">return</span> err &#125;
                       </span>
                     </div>
                     <div className="ui-diff__ln is-del">
-                      <i>39</i>
+                      <i>42</i>
                       <i />
                       <span className="ui-diff__code" data-i="1">
                         <span className="ui-diff__ind"> </span>
-                        <span className="k">while</span> (ring-&gt;count &gt;{" "}
+                        <span className="f">publishKafka</span>(pkt,{" "}
                         <mark className="ui-diff__w">
-                          <span className="n">0</span>
+                          <span className="n">QoS0</span>
                         </mark>
-                        ) &#123;
+                        )
                       </span>
                     </div>
                     <div className="ui-diff__ln is-add">
                       <i />
-                      <i>39</i>
+                      <i>42</i>
                       <span className="ui-diff__code" data-i="1">
                         <span className="ui-diff__ind"> </span>
-                        <span className="k">for</span> (uint32_t i = 0U; i &lt;{" "}
-                        <mark className="ui-diff__w">max_frames</mark>; i++)
-                        &#123;
+                        qos := <span className="f">selectQoS</span>(pkt.Type,{" "}
+                        <mark className="ui-diff__w">QoS1Critical</mark>)
                       </span>
                     </div>
                     <div className="ui-diff__ln is-target" data-diff-target>
-                      <i>40</i>
-                      <i>40</i>
-                      <span className="ui-diff__code" data-i="2">
+                      <i>43</i>
+                      <i>43</i>
+                      <span className="ui-diff__code" data-i="1">
                         <span className="ui-diff__ind"> </span>
-                        <span className="f">hsm_verify_crc</span>(ring-&gt;head,{" "}
+                        <span className="f">iecProxy.Forward</span>(pkt,{" "}
                         <mark className="ui-diff__w">
                           <span className="n">8000</span>
                         </mark>
-                        );
+                        )
                       </span>
                     </div>
                     <div className="ui-diff__sug" data-diff-sug>
                       <div className="ui-diff__ln is-add">
                         <i />
-                        <i>40</i>
-                        <span className="ui-diff__code" data-i="2">
+                        <i>43</i>
+                        <span className="ui-diff__code" data-i="1">
                           <span className="ui-diff__ind"> </span>
-                          err = <span className="f">hsm_verify_crc</span>
-                          (ring-&gt;head,{" "}
-                          <mark className="ui-diff__w">CAN_TIMEOUT_US</mark>);
+                          <span className="k">return</span> iecProxy.
+                          <span className="f">ForwardWithHSM</span>(pkt, qos,{" "}
+                          <mark className="ui-diff__w">K3sFailover</mark>)
                         </span>
                       </div>
                     </div>
@@ -660,7 +690,7 @@ export default function Home() {
                           NH
                         </span>
                         <span className="ui-diff__name">Nayan Hazarika</span>
-                        <span className="ui-diff__time">60s trace</span>
+                        <span className="ui-diff__time">IEC 62443</span>
                         <span className="ui-spacer" />
                         <span className="ui-diff__act" data-diff-act>
                           <button
@@ -669,7 +699,7 @@ export default function Home() {
                             tabIndex={-1}
                             data-diff-apply
                           >
-                            <span className="ui-diff__lbl">Apply rule</span>
+                            <span className="ui-diff__lbl">Enforce policy</span>
                             <i className="ui-diff__spin" aria-hidden="true" />
                           </button>
                           <span className="ui-chip ui-diff__done">
@@ -683,69 +713,18 @@ export default function Home() {
                                 strokeLinejoin="round"
                               />
                             </svg>
-                            Applied
+                            Active
                           </span>
                         </span>
                       </div>
                       <div className="ui-diff__msg">
-                        MISRA-C:2012 Rule 17.7: bind return status and cap
-                        loop depth.
+                        Isolate QoS 1 critical alerts from QoS 0 heartbeats
+                        over CA-signed X.509 mTLS + HSM.
                       </div>
                     </div>
                     <div className="ui-diff__ln">
-                      <i>41</i>
-                      <i>41</i>
-                      <span className="ui-diff__code" data-i="2">
-                        <span className="ui-diff__ind"> </span>
-                        <span className="k">if</span> (err != 0) &#123;{" "}
-                        <span className="k">return</span>{" "}
-                        err; &#125;
-                      </span>
-                    </div>
-                    <div className="ui-diff__ln is-del">
-                      <i>42</i>
-                      <i />
-                      <span className="ui-diff__code" data-i="2">
-                        <span className="ui-diff__ind"> </span>
-                        <span className="f">mqtt_enqueue</span>(ring-&gt;head);
-                      </span>
-                    </div>
-                    <div className="ui-diff__ln is-add">
-                      <i />
-                      <i>42</i>
-                      <span className="ui-diff__code" data-i="2">
-                        <span className="ui-diff__ind"> </span>
-                        <span className="k">if</span> (
-                        <span className="f">mqtt_enqueue</span>(ring-&gt;head)
-                        != 0) &#123; <span className="k">break</span>; &#125;
-                      </span>
-                    </div>
-                    <div className="ui-diff__ln">
-                      <i>43</i>
-                      <i>43</i>
-                      <span className="ui-diff__code" data-i="2">
-                        <span className="ui-diff__ind"> </span>
-                        <span className="f">can_ring_pop</span>(ring);
-                      </span>
-                    </div>
-                    <div className="ui-diff__ln">
                       <i>44</i>
                       <i>44</i>
-                      <span className="ui-diff__code" data-i="1">
-                        <span className="ui-diff__ind"> </span>&#125;
-                      </span>
-                    </div>
-                    <div className="ui-diff__ln">
-                      <i>45</i>
-                      <i>45</i>
-                      <span className="ui-diff__code" data-i="1">
-                        <span className="ui-diff__ind"> </span>
-                        <span className="k">return</span> 0;
-                      </span>
-                    </div>
-                    <div className="ui-diff__ln">
-                      <i>46</i>
-                      <i>46</i>
                       <span className="ui-diff__code" data-i="0">
                         &#125;
                       </span>
@@ -757,7 +736,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Screen 3: Reference Case Studies (3-up open cards with silk-folds + UI/diagram) */}
+        {/* Screen 4: Interactive 5-Project Video + System UI Showcase */}
+        <ProjectShowcase />
+
+        {/* Screen 5: Production Architecture Proof Cards (Uniform UI Stills) */}
         <section
           className="section bg-mist"
           id="projects"
@@ -765,325 +747,99 @@ export default function Home() {
         >
           <div className="wrap">
             <div className="section-head">
-              <h2 id="proj-h">Reference systems and specifications</h2>
+              <h2 id="proj-h">TrackX, Sparkplug B, and FleetPulse proofs</h2>
               <p>
-                Clean-room implementations covering high-concurrency telematics,
-                mining digital twins, and safety-critical firmware audits.
+                Verified UI captures across 100K+ AWS telematics, X.509 mTLS
+                edge clusters, and 5,000+ msg/s CQRS pipelines.
               </p>
             </div>
 
             <div className="grid open-cards">
               <article className="card card--row">
-                <h3>AIS-140 Telemetry Architecture</h3>
+                <h3>TrackX 100K+ AIS-140 Core</h3>
                 <p>
-                  100k+ concurrent vehicle streams with sub-second Kafka and
-                  TimescaleDB ingestion.
+                  Raw binary TCP/UDP decoders on AWS ECS/EKS at 99.9% SLA and
+                  -50% PostGIS latency.
                 </p>
                 <a
                   className="card__link link"
-                  href="https://github.com/nayan100/reference-ais140-scale"
+                  href="https://trackxgps.com"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View AIS-140 spec
+                  Visit TrackX GPS
                 </a>
-                <div
-                  className="panel panel--flush"
-                  data-fx="silk-folds"
-                  data-fx-seed="101"
-                  data-fx-palette={CARD_LIT_PALETTE}
-                  data-ui-pause-host=""
-                  data-ui-loop=""
-                  role="img"
-                  aria-label="AIS-140 Kubernetes and Kafka ingest pipeline stages"
-                >
-                  <div className="stage stage--fade-b">
-                    <div className="at-rise fit">
-                      <div
-                        className="ui ui-panel ui-pipe"
-                        data-ui="pipeline-board"
-                      >
-                        <div className="ui-pipe__head">
-                          <span className="ui-pipe__repo">ais140-scale</span>
-                          <i className="ui-pipe__slash">/</i>
-                          <code className="ui-pipe__ref">main</code>
-                          <span className="ui-spacer" />
-                          <span
-                            className="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip"
-                            data-pipe-chip
-                            data-done="Healthy"
-                          >
-                            Streaming
-                          </span>
-                        </div>
-                        <ol className="ui-pipe__steps">
-                          <li className="ui-pipe__step is-done" data-step="go">
-                            <span className="ui-pipe__ico">
-                              <svg viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m4.5 8.2 2.3 2.3 4.7-5" />
-                              </svg>
-                            </span>
-                            <span className="ui-pipe__name">
-                              <span
-                                className="ui-pipe__tool"
-                                aria-hidden="true"
-                              >
-                                <img
-                                  src="assets/icons/go.svg"
-                                  alt=""
-                                  width="13"
-                                  height="13"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              </span>
-                              <span className="ui-pipe__nm">Ingest</span>
-                            </span>
-                            <span className="ui-pipe__time" data-time="">
-                              4 ms
-                            </span>
-                            <span className="ui-pipe__bar">
-                              <i />
-                            </span>
-                          </li>
-                          <li
-                            className="ui-pipe__step is-done"
-                            data-step="kafka"
-                          >
-                            <span className="ui-pipe__ico">
-                              <svg viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m4.5 8.2 2.3 2.3 4.7-5" />
-                              </svg>
-                            </span>
-                            <span className="ui-pipe__name">
-                              <span
-                                className="ui-pipe__tool"
-                                aria-hidden="true"
-                              >
-                                <img
-                                  src="assets/icons/kafka.svg"
-                                  alt=""
-                                  width="13"
-                                  height="13"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              </span>
-                              <span className="ui-pipe__nm">Broker</span>
-                            </span>
-                            <span className="ui-pipe__time" data-time="">
-                              9 ms
-                            </span>
-                            <span className="ui-pipe__bar">
-                              <i />
-                            </span>
-                          </li>
-                          <li
-                            className="ui-pipe__step is-run"
-                            data-step="kube"
-                            style={{ ["--k" as string]: "0.7" }}
-                          >
-                            <span className="ui-pipe__ico">
-                              <svg viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m4.5 8.2 2.3 2.3 4.7-5" />
-                              </svg>
-                            </span>
-                            <span className="ui-pipe__name">
-                              <span
-                                className="ui-pipe__tool"
-                                aria-hidden="true"
-                              >
-                                <img
-                                  src="assets/icons/kubernetes.svg"
-                                  alt=""
-                                  width="13"
-                                  height="13"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              </span>
-                              <span className="ui-pipe__nm">Scale</span>
-                            </span>
-                            <span className="ui-pipe__time" data-time="14 ms">
-                              14 ms
-                            </span>
-                            <span className="ui-pipe__bar">
-                              <i />
-                            </span>
-                          </li>
-                          <li className="ui-pipe__step" data-step="tsdb">
-                            <span className="ui-pipe__ico">
-                              <svg viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="m4.5 8.2 2.3 2.3 4.7-5" />
-                              </svg>
-                            </span>
-                            <span className="ui-pipe__name">
-                              <span
-                                className="ui-pipe__tool"
-                                aria-hidden="true"
-                              >
-                                <img
-                                  src="assets/icons/timescale.svg"
-                                  alt=""
-                                  width="13"
-                                  height="13"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              </span>
-                              <span className="ui-pipe__nm">Store</span>
-                            </span>
-                            <span className="ui-pipe__time" data-time="18 ms">
-                              Queued
-                            </span>
-                            <span className="ui-pipe__bar">
-                              <i />
-                            </span>
-                          </li>
-                        </ol>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <article className="card card--row">
-                <h3>Mining 4.0 Digital Twin</h3>
-                <p>
-                  ISA-95 edge-to-cloud ESP32 mesh network with OTA updates and
-                  Secure Boot.
-                </p>
-                <a
-                  className="card__link link"
-                  href="https://github.com/nayan100/mining-4.0-digital-twin-poc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View ISA-95 twin
-                </a>
-                <div
-                  className="panel panel--flush"
-                  data-fx="silk-folds"
-                  data-fx-seed="202"
-                  data-fx-palette={CARD_LIT_PALETTE}
-                  data-dg-still=""
-                >
-                  <div
-                    className="dg"
-                    data-diagram={MINING_DIAGRAM_JSON}
-                    data-dg-still=""
+                <div className="panel panel--flush">
+                  <img
+                    className="proj-proof__img"
+                    src="/projects/proof-trackx-ais140.webp"
+                    alt="TrackX production ingestion dashboard showing 104,820 active trackers, 99.94% SLA, and PostGIS -50.4% partitioned index latency"
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </article>
 
-              <article className="card card--row" id="proj-misra">
-                <h3>Safety-Critical Firmware Audits</h3>
+              <article className="card card--row">
+                <h3>Zero-Trust Sparkplug B Edge</h3>
                 <p>
-                  Deterministic 60-second MISRA-C:2012 audits and IEC 62304
-                  firmware modernization.
+                  QoS 1/0 isolation with CA X.509 mTLS, HSM keys, K3s, and
+                  signed A/B OTA.
                 </p>
                 <a
                   className="card__link link"
-                  href="https://github.com/nayan100/safety-critical-automation"
+                  href="https://github.com/VYOM-IoT/digitaltwin"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View audit trace
+                  Inspect SmartRoom repo
                 </a>
-                <div
-                  className="panel panel--flush"
-                  data-fx="silk-folds"
-                  data-fx-seed="303"
-                  data-fx-palette={CARD_LIT_PALETTE}
-                  role="img"
-                  aria-label="Deterministic 60-second MISRA-C terminal audit trace"
+                <div className="panel panel--flush">
+                  <img
+                    className="proj-proof__img"
+                    src="/projects/proof-mtls-pki-mesh.webp"
+                    alt="Vyomchara Sparkplug B spBv1.0 zero-trust console displaying mTLS X.509 HSM handshake and K3s serial passthrough pods"
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </article>
+
+              <article className="card card--row" id="proj-fms">
+                <h3>CQRS 5,000+ msg/s &amp; Indoor IPS</h3>
+                <p>
+                  EMQX + AWS MSK blueprint for 1M+ units with Go gRPC, PyFlink,
+                  and BLE/Wi-Fi IPS.
+                </p>
+                <a
+                  className="card__link link"
+                  href="https://github.com/nayan100/fleet-management-system"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <div className="stage stage--fade-b">
-                    <div className="at-rise fit">
-                      <div
-                        className="ui ui-panel ui-term"
-                        data-ui="terminal-run"
-                      >
-                        <div className="ui-term__head">
-                          <span className="ui-dots" aria-hidden="true">
-                            <i />
-                            <i />
-                            <i />
-                          </span>
-                          <span className="ui-term__title">
-                            safety-automation
-                          </span>
-                          <span className="ui-meta">cli</span>
-                        </div>
-                        <div className="ui-term__screen" data-term-screen>
-                          <div className="ui-term__track" data-term-track>
-                            <div className="ui-term__ln ui-term__cmd">
-                              <span className="ui-term__cwd">~/firmware</span>
-                              <span className="ui-term__sig">$</span>
-                              <span className="ui-term__typed">
-                                misra-audit --iec62304
-                              </span>
-                            </div>
-                            <div className="ui-term__ln ui-term__meter">
-                              <span
-                                className="ui-term__bar"
-                                style={{ ["--p" as string]: "1" }}
-                              >
-                                <i />
-                              </span>
-                              <span className="ui-term__count">
-                                4 of 4 modules
-                              </span>
-                            </div>
-                            <div className="ui-term__ln ui-term__log">
-                              <svg
-                                className="ui-term__tick"
-                                viewBox="0 0 16 16"
-                                aria-hidden="true"
-                              >
-                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-                              </svg>
-                              <span className="ui-term__path">
-                                can/rx_isr.c
-                              </span>
-                              <span className="ui-term__n">32 rules</span>
-                              <span className="ui-term__t">12 s</span>
-                            </div>
-                            <div className="ui-term__ln ui-term__log">
-                              <svg
-                                className="ui-term__tick"
-                                viewBox="0 0 16 16"
-                                aria-hidden="true"
-                              >
-                                <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-                              </svg>
-                              <span className="ui-term__path">
-                                hsm/boot_verify.c
-                              </span>
-                              <span className="ui-term__n">44 rules</span>
-                              <span className="ui-term__t">18 s</span>
-                            </div>
-                            <div className="ui-term__ln ui-term__done">
-                              <span className="ui-term__ok">
-                                <svg viewBox="0 0 16 16" aria-hidden="true">
-                                  <path d="m4.5 8.3 2.4 2.4 4.6-5" />
-                                </svg>
-                              </span>
-                              <b>Passed</b>
-                              <span className="ui-term__dim">in 60s</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  Inspect FleetPulse repo
+                </a>
+                <div className="panel panel--flush">
+                  <img
+                    className="proj-proof__img"
+                    src="/projects/proof-fms-cqrs-ips.webp"
+                    alt="FleetPulse CQRS Go Core gRPC latency metrics, PyFlink anomaly status, and TTDF BLE/Wi-Fi RSSI triangulation payload"
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
               </article>
             </div>
           </div>
         </section>
 
-        {/* Screen 4: Dealt Moment (liquid-type) + Core Telemetry Hub Diagram */}
+        {/* Screen 6: Dealt Moment (liquid-type) + Core Ingestion Hub Diagram */}
         <section className="section" id="impact" aria-labelledby="impact-h">
           <div className="wrap">
             <div
@@ -1092,12 +848,11 @@ export default function Home() {
               style={{ maxWidth: "none" }}
             >
               <h2 id="impact-h" className="mo-lt__type">
-                Telemetry architecture for industrial scale
+                Telemetry architecture across MQTT, Kafka, and AWS
               </h2>
               <p>
-                Agentic verification workflows cut firmware review latency by
-                60% and raise system delivery efficiency by 70% without relaxing
-                MISRA-C or AIS-140 bounds.
+                Scaled production ingestion to 100K+ connected vehicles at 99.9%
+                SLA, 5,000+ msg/s for 1M+ devices, and -50% PostGIS latency.
               </p>
             </div>
 
@@ -1107,7 +862,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Screen 5: Engineering Career Trajectory & Verified Tooling */}
+        {/* Screen 7: Engineering Career Trajectory & Verified Tooling */}
         <section
           className="section ground-surface"
           id="trajectory"
@@ -1116,47 +871,55 @@ export default function Home() {
           <div className="wrap">
             <div className="grid grid--top">
               <div className="span-5">
-                <h2 id="traj-h">Engineering career trajectory</h2>
+                <h2 id="traj-h">Engineering trajectory</h2>
                 <p
                   className="t-lead"
                   style={{ marginTop: "var(--s-4)", color: "var(--ink)" }}
                 >
-                  Five years scaling from intern to VP of Technology, shipping
-                  production hardware and cloud telemetry.
+                  Five to six years onsite from TrackX Intern to VP of Tech and
+                  Senior Backend Systems Engineer at Vyomchara.
                 </p>
                 <p style={{ marginTop: "var(--s-3)" }}>
-                  <a className="link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                    Inspect GitHub repositories
+                  <a
+                    className="link"
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View LinkedIn profile
                   </a>
                 </p>
                 <div className="rows">
                   <div className="rows__item">
-                    <div className="rows__meta">2025 – PRESENT</div>
+                    <div className="rows__meta">MAR 2025 – MAY 2026</div>
                     <div className="rows__body">
-                      <h3>Vyomchara Mining 4.0 Systems</h3>
+                      <h3>Vyomchara (IIT ISM Dhanbad)</h3>
                       <p>
-                        IIT Dhanbad incubated. Leading Mining 4.0 mesh digital
-                        twins, 5G infrastructure, Secure Boot, and HSM security.
+                        Senior Backend &amp; Systems Engineer: Sparkplug B
+                        twins, X.509 mTLS + HSM, IEC 62443 proxy, K3s OTA, and
+                        360° DVR 9-DOF IMU/NavIC WebRTC.
                       </p>
                     </div>
                   </div>
                   <div className="rows__item">
                     <div className="rows__meta">2020 – 2025</div>
                     <div className="rows__body">
-                      <h3>TrackX Fleet Telemetry Engine</h3>
+                      <h3>TrackX (formerly CarX.io)</h3>
                       <p>
-                        Scaled from intern to VP of Technology. Managed 100k+
-                        concurrent vehicles at 99.9% uptime and AIS-140 delivery.
+                        Intern to VP of Tech: scaled to 100K+ active vehicles at
+                        99.9% SLA on AWS with AIS-140 binary decoders and -50%
+                        PostGIS latency.
                       </p>
                     </div>
                   </div>
                   <div className="rows__item">
-                    <div className="rows__meta">STANDARDS</div>
+                    <div className="rows__meta">TEXMIN · B.TECH</div>
                     <div className="rows__body">
-                      <h3>MISRA-C and AIS-140 Standards</h3>
+                      <h3>IIT ISM Dhanbad (Texmin) Sensor Mesh</h3>
                       <p>
-                        MISRA-C:2012, ISA-95 industrial control, AIS-140
-                        telematics, and IEC 62304 compliance verification.
+                        Ecross Tech Full-Stack Lead on JTD Sensor Dashboard &amp;
+                        TTDF BLE/Wi-Fi RSSI IPS. B.Tech Information Science, Jain
+                        University (2014–2020).
                       </p>
                     </div>
                   </div>
@@ -1167,7 +930,7 @@ export default function Home() {
                 className="span-6 start-7 stack-frame ic-dark frame"
                 data-visual=""
                 role="img"
-                aria-label="Production stack tools: Go, Kubernetes, Kafka, TimescaleDB, ESP32 Mesh, and MISRA-C"
+                aria-label="Verified production engineering stack: Go, MQTT Sparkplug B, PostgreSQL PostGIS, Apache Kafka AWS MSK, Kubernetes EKS and K3s, TypeScript Node.js"
               >
                 <p
                   className="t-label muted"
@@ -1189,31 +952,57 @@ export default function Home() {
                       />
                     </span>
                     <div className="ic-row__main">
-                      <div className="ic-row__title">Go</div>
-                      <div className="ic-row__meta">High-concurrency ingest</div>
+                      <div className="ic-row__title">Go &amp; gRPC Core</div>
+                      <div className="ic-row__meta">
+                        CQRS workers &amp; raw TCP/UDP decoders
+                      </div>
                     </div>
                     <span className="ic-row__end ic-state ic-state--on">
-                      AIS-140
+                      5K+ msg/s
                     </span>
                   </div>
                   <div className="ic-row">
                     <span className="ic-tile">
                       <img
                         className="ic"
-                        src="assets/icons/kubernetes.svg"
-                        alt="Kubernetes"
+                        src="assets/icons/mqtt.svg"
+                        alt="MQTT Sparkplug B"
                         width="40"
-                        height="39"
+                        height="40"
                         loading="lazy"
                         decoding="async"
                       />
                     </span>
                     <div className="ic-row__main">
-                      <div className="ic-row__title">Kubernetes</div>
-                      <div className="ic-row__meta">Cluster orchestration</div>
+                      <div className="ic-row__title">MQTT / Sparkplug B</div>
+                      <div className="ic-row__meta">
+                        EMQX, Mosquitto &amp; X.509 mTLS + HSM
+                      </div>
                     </div>
                     <span className="ic-row__end ic-state ic-state--on">
-                      99.9%
+                      spBv1.0
+                    </span>
+                  </div>
+                  <div className="ic-row">
+                    <span className="ic-tile">
+                      <img
+                        className="ic"
+                        src="assets/icons/postgres.svg"
+                        alt="PostgreSQL PostGIS"
+                        width="40"
+                        height="40"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <div className="ic-row__main">
+                      <div className="ic-row__title">PostgreSQL / PostGIS</div>
+                      <div className="ic-row__meta">
+                        Composite GIN indexes &amp; table partitions
+                      </div>
+                    </div>
+                    <span className="ic-row__end ic-state ic-state--on">
+                      -50% p99
                     </span>
                   </div>
                   <div className="ic-row">
@@ -1229,19 +1018,43 @@ export default function Home() {
                       />
                     </span>
                     <div className="ic-row__main">
-                      <div className="ic-row__title">Apache Kafka</div>
-                      <div className="ic-row__meta">100k+ vehicle broker</div>
+                      <div className="ic-row__title">Kafka &amp; AWS MSK</div>
+                      <div className="ic-row__meta">
+                        TimescaleDB &amp; PyFlink stream alerts
+                      </div>
                     </div>
                     <span className="ic-row__end ic-state ic-state--on">
-                      Stream
+                      1M+ cap
                     </span>
                   </div>
                   <div className="ic-row">
                     <span className="ic-tile">
                       <img
                         className="ic"
-                        src="assets/icons/timescale.svg"
-                        alt="TimescaleDB"
+                        src="assets/icons/kubernetes.svg"
+                        alt="Kubernetes EKS and K3s"
+                        width="40"
+                        height="39"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <div className="ic-row__main">
+                      <div className="ic-row__title">AWS EKS &amp; K3s Edge</div>
+                      <div className="ic-row__meta">
+                        ECS/RDS clusters &amp; signed A/B OTA
+                      </div>
+                    </div>
+                    <span className="ic-row__end ic-state ic-state--on">
+                      99.9% SLA
+                    </span>
+                  </div>
+                  <div className="ic-row">
+                    <span className="ic-tile">
+                      <img
+                        className="ic"
+                        src="assets/icons/typescript.svg"
+                        alt="TypeScript and Node.js"
                         width="40"
                         height="40"
                         loading="lazy"
@@ -1249,51 +1062,13 @@ export default function Home() {
                       />
                     </span>
                     <div className="ic-row__main">
-                      <div className="ic-row__title">TimescaleDB</div>
-                      <div className="ic-row__meta">Time-series storage</div>
+                      <div className="ic-row__title">Node.js / TypeScript</div>
+                      <div className="ic-row__meta">
+                        GraphQL, WebSockets, WebRTC &amp; Redis
+                      </div>
                     </div>
                     <span className="ic-row__end ic-state ic-state--on">
-                      14 ms
-                    </span>
-                  </div>
-                  <div className="ic-row">
-                    <span className="ic-tile">
-                      <img
-                        className="ic"
-                        src="assets/icons/espressif.svg"
-                        alt="Espressif"
-                        width="40"
-                        height="40"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                    <div className="ic-row__main">
-                      <div className="ic-row__title">ESP32 Mesh</div>
-                      <div className="ic-row__meta">Edge firmware nodes</div>
-                    </div>
-                    <span className="ic-row__end ic-state ic-state--on">
-                      ISA-95
-                    </span>
-                  </div>
-                  <div className="ic-row">
-                    <span className="ic-tile">
-                      <img
-                        className="ic"
-                        src="assets/icons/c.svg"
-                        alt="C"
-                        width="40"
-                        height="40"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                    <div className="ic-row__main">
-                      <div className="ic-row__title">MISRA-C:2012</div>
-                      <div className="ic-row__meta">Safety-critical audits</div>
-                    </div>
-                    <span className="ic-row__end ic-state ic-state--on">
-                      60 s
+                      AIS-140
                     </span>
                   </div>
                 </div>
@@ -1303,7 +1078,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Screen 6: Close + Dark Footer */}
+      {/* Screen 8: Close + Dark Footer */}
       <footer
         className="footer closing footer--dark"
         id="contact"
@@ -1315,12 +1090,12 @@ export default function Home() {
               <div>
                 <h2 id="close-h">Architect your next IoT system</h2>
                 <p className="t-lead">
-                  Edge-to-cloud telemetry, hardware security, and deterministic
-                  audits built for 99.9% uptime.
+                  Bangalore onsite engineering across 100K+ connected vehicles,
+                  Sparkplug B mTLS gateways, and 99.9% AWS uptime.
                 </p>
               </div>
-              <a className="btn btn--primary" href="#projects">
-                Explore Projects
+              <a className="btn btn--primary" href="#shelf">
+                Explore Systems
                 <MarcusArrow />
               </a>
             </div>
@@ -1333,51 +1108,55 @@ export default function Home() {
             <div className="grid">
               <div className="span-4 stack-4">
                 <a className="footer__mark" href="#top">
-                  Nayan Hazarika
+                  Nayan Moni Hazarika
                 </a>
                 <p className="footer__lede">
-                  Engineering edge-to-cloud autonomy at industrial scale.
+                  IoT &amp; Connected Vehicle Backend Engineer · Bangalore, India
+                  (Open to On-Site).
                 </p>
               </div>
               <div className="span-2 footer__col">
-                <h3>Architecture</h3>
+                <h3>Systems</h3>
                 <ul>
                   <li>
-                    <a href="#architecture">Telemetry console</a>
+                    <a href="#shelf">Working Volumes 3D</a>
                   </li>
                   <li>
-                    <a href="#impact">Automation metrics</a>
+                    <a href="#architecture">mTLS &amp; Ingest console</a>
+                  </li>
+                  <li>
+                    <a href="#showcase">Video &amp; UI reels</a>
                   </li>
                 </ul>
               </div>
               <div className="span-2 footer__col">
-                <h3>Projects</h3>
+                <h3>Proofs</h3>
                 <ul>
                   <li>
                     <a
-                      href="https://github.com/nayan100/reference-ais140-scale"
+                      href="https://trackxgps.com"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      AIS-140 Telemetry
+                      TrackX Platform
                     </a>
                   </li>
                   <li>
                     <a
-                      href="https://github.com/nayan100/mining-4.0-digital-twin-poc"
+                      href="https://github.com/VYOM-IoT/digitaltwin"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Mining 4.0 Twin
+                      SmartRoom Twin
                     </a>
                   </li>
                   <li>
                     <a
-                      href="https://github.com/nayan100/safety-critical-automation"
+                      href="https://github.com/nayan100/fleet-management-system"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Safety Automation
+                      FleetPulse FMS
                     </a>
                   </li>
                 </ul>
@@ -1386,10 +1165,13 @@ export default function Home() {
                 <h3>Trajectory</h3>
                 <ul>
                   <li>
-                    <a href="#trajectory">Vyomchara</a>
+                    <a href="#trajectory">Vyomchara (2025–2026)</a>
                   </li>
                   <li>
-                    <a href="#trajectory">TrackX</a>
+                    <a href="#trajectory">TrackX (2020–2025)</a>
+                  </li>
+                  <li>
+                    <a href="#trajectory">Ecross &amp; Jain Univ</a>
                   </li>
                 </ul>
               </div>
@@ -1421,7 +1203,7 @@ export default function Home() {
               </div>
             </div>
             <div className="footer__legal">
-              <span>&copy; 2026 Nayan Moni Hazarika</span>
+              <span>&copy; 2026 Nayan Moni Hazarika · Bangalore, India</span>
               <div className="socials">
                 <a
                   href={GITHUB_URL}
