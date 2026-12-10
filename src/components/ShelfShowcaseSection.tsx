@@ -1,11 +1,32 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CompleteShelfLandingPage } from "@/shaders/landing-pages/LandingPages";
 import "@/shaders/threeui.css";
 
 export function ShelfShowcaseSection() {
   const hostRef = useRef<HTMLDivElement>(null);
+  const [shelfUrl, setShelfUrl] = useState("/landing-pages/projects-shelf.html");
+
+  useEffect(() => {
+    let active = true;
+    // Resolve cleanly on hosts with cleanUrls (e.g., Vercel stripping .html from static exports)
+    fetch("/landing-pages/projects-shelf.html", { method: "HEAD" })
+      .then((res) => {
+        if (!active || res.ok) return;
+        return fetch("/landing-pages/projects-shelf", { method: "HEAD" }).then(
+          (cleanRes) => {
+            if (active && cleanRes.ok) {
+              setShelfUrl("/landing-pages/projects-shelf");
+            }
+          },
+        );
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -22,6 +43,11 @@ export function ShelfShowcaseSection() {
       }
     };
 
+    const rect = host.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      notify(true);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -33,7 +59,7 @@ export function ShelfShowcaseSection() {
 
     observer.observe(host);
     return () => observer.disconnect();
-  }, []);
+  }, [shelfUrl]);
 
   return (
     <section
@@ -53,7 +79,7 @@ export function ShelfShowcaseSection() {
           </div>
           <a
             className="link"
-            href="/landing-pages/projects-shelf.html"
+            href={shelfUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -67,7 +93,7 @@ export function ShelfShowcaseSection() {
           data-product="threeui-shelf"
         >
           <CompleteShelfLandingPage
-            sourceUrl="/landing-pages/projects-shelf.html"
+            sourceUrl={shelfUrl}
             headingFont="iowan-old-style"
             bodyFont="inter"
             headingWeight="400"

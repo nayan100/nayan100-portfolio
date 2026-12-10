@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/landing-pages/projects-shelf.html",
+      "destination": "/landing-pages/projects-shelf"
+    },
+    {
+      "source": "/landing-pages/complete-shelf-v2.html",
+      "destination": "/landing-pages/complete-shelf-v2"
+    }
+  ]
+}
